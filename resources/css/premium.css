@@ -103,3 +103,22 @@
   .car-3d-hint { display:none; }
 }
 @media print { .showroom-3d { display:none !important; } }
+
+/* Responsive homepage: reviews become a sideways swipe on tablets and phones instead of squeezed columns
+   or a long stack, and Instagram posts sit in a tighter grid so the section doesn't run on. */
+@media (max-width:1000px) {
+  .testimonial-grid { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:minmax(280px,44%); gap:20px;
+    overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scroll-padding-inline:var(--gutter);
+    margin:0 calc(-1 * var(--gutter)); padding:6px var(--gutter) 44px; scrollbar-width:none; }
+  .testimonial-grid::-webkit-scrollbar { display:none; }
+  .testimonial-grid > * { scroll-snap-align:start; }
+  .trust-stats { margin-top:20px; }
+}
+@media (max-width:767px) {
+  .testimonial-grid { grid-template-columns:none; grid-auto-columns:86%; gap:14px; }
+  .testimonial { padding:22px; }
+  .instagram-grid h3 { font-size:15px; margin-top:12px; }
+  .instagram-grid article > p { font-size:12px; margin-top:4px; }
+}
+@media (max-width:599px) { .instagram-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 14px; } }
+@media (min-width:600px) and (max-width:1199px) { .instagram-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:36px 18px; } }

@@ -97,12 +97,12 @@ export default function Car3D({car, tone = 'light', shift = 0}) {
       model = buildPickup(car); scene.add(model);
     }
 
-    // The distance at which the whole car, turning, fits the stage: about 3.8 m either side and 2.4 m above and below.
+    // The distance at which the whole car, turning, fits the stage: about 3.9 m either side (room for the near corner, which perspective enlarges) and 2.4 m above and below.
     // When the car is shifted right, only the stage width it is centred in counts.
     let shifted = 0;
     const fit = () => {
       const v = THREE.MathUtils.degToRad(camera.fov) / 2, h = Math.atan(Math.tan(v) * camera.aspect * (1 - 2 * shifted));
-      return Math.max(2.4 / Math.tan(v), (shifted ? 3.8 : 3.3) / Math.tan(h));
+      return Math.max(2.4 / Math.tan(v), 3.9 / Math.tan(h));
     };
     const resize = () => {
       const {width, height} = el.getBoundingClientRect();
