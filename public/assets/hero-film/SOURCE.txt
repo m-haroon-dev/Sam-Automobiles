@@ -1,0 +1,11 @@
+Hero film clips for the inner-page hero (PageHero.jsx).
+All clips are from Mixkit and carry the Mixkit "Stock Video Free License"
+(free for commercial use, no attribution required). Source pages:
+
+garage-*.mp4     https://mixkit.co/free-stock-video/red-sports-car-74/
+taillight-*.mp4  https://mixkit.co/free-stock-video/close-up-of-red-sports-car-63/
+wheel-*.mp4      https://mixkit.co/free-stock-video/red-sports-car-side-view-50/
+rear-*.mp4       https://mixkit.co/free-stock-video/closeup-of-red-sports-car-49/
+road-*.mp4       https://mixkit.co/free-stock-video/a-red-sports-car-traveling-along-a-curvy-asphalt-road-52427/
+
+-720 files: 1280x720 for tablets and desktops. -360 files: 640x360 for phones.
