@@ -101,6 +101,49 @@ class InventoryManagementTest extends TestCase
         $this->getJson('/cars.json')->assertJsonFragment(['id' => $car->slug, 'status' => 'sold']);
     }
 
+    public function test_coming_soon_car_shows_only_in_the_homepage_coming_soon_section(): void
+    {
+        $this->actingAs($this->admin())->post('/admin/cars', $this->payload(['name' => 'Arriving Coupe', 'status' => 'coming_soon', 'best_for' => '', 'usp' => '', 'is_featured' => true]))->assertRedirect()->assertSessionHasNoErrors();
+        $car = Car::where('name', 'Arriving Coupe')->firstOrFail();
+        $this->assertSame('coming_soon', $car->status);
+        $this->assertFalse($car->is_featured);
+        $this->assertNotNull($car->published_at);
+        $home = $this->withHeader('X-Inertia', 'true')->get('/');
+        $home->assertJsonPath('props.comingSoonCars.0.id', $car->slug);
+        $this->assertNotContains($car->slug, array_column($home->json('props.cars'), 'id'));
+        $this->assertNotContains($car->slug, array_column($home->json('props.featuredCars'), 'id'));
+        $this->get('/cars/'.$car->slug)->assertNotFound();
+        $this->assertStringNotContainsString($car->slug, $this->get('/sitemap.xml')->getContent());
+        $this->getJson('/cars.json')->assertJsonMissing(['id' => $car->slug]);
+        $this->get('/admin/cars?status=coming_soon')->assertOk();
+    }
+
+    public function test_a_coming_soon_car_without_photos_or_story_is_refused_where_needed(): void
+    {
+        $admin = $this->admin();
+        $this->actingAs($admin)->post('/admin/cars', $this->payload(['name' => 'No Photo Arrival', 'status' => 'coming_soon', 'uploads' => []]))->assertSessionHasErrors('uploads');
+        $this->assertDatabaseMissing('cars', ['name' => 'No Photo Arrival']);
+        $this->post('/admin/cars', $this->payload(['name' => 'Story Later', 'status' => 'coming_soon', 'best_for' => '', 'usp' => '']))->assertSessionHasNoErrors();
+        $car = Car::where('name', 'Story Later')->firstOrFail();
+        $this->patch('/admin/cars/'.$car->id.'/status', ['status' => 'available'])->assertSessionHasErrors('status');
+        $this->assertSame('coming_soon', $car->fresh()->status);
+    }
+
+    public function test_an_arriving_car_moves_to_the_inventory_as_the_newest_listing(): void
+    {
+        $this->actingAs($this->admin())->post('/admin/cars', $this->payload(['name' => 'Arrived Saloon', 'status' => 'coming_soon']))->assertSessionHasNoErrors();
+        $car = Car::where('name', 'Arrived Saloon')->firstOrFail();
+        $car->update(['published_at' => now()->subMonths(2)]);
+        $this->patch('/admin/cars/'.$car->id.'/status', ['status' => 'available'])->assertRedirect()->assertSessionHasNoErrors();
+        $car->refresh();
+        $this->assertSame('available', $car->status);
+        $this->assertTrue($car->published_at->greaterThan(now()->subMinute()));
+        $home = $this->withHeader('X-Inertia', 'true')->get('/');
+        $this->assertSame([], $home->json('props.comingSoonCars'));
+        $home->assertJsonPath('props.cars.0.id', $car->slug);
+        $this->withHeader('X-Inertia', 'true')->get('/cars/'.$car->slug)->assertOk();
+    }
+
     public function test_empty_photo_publish_rolls_back_entire_car_creation(): void
     {
         $this->actingAs($this->admin())->postJson('/admin/cars', $this->payload(['uploads' => []]))->assertUnprocessable()->assertJsonValidationErrors('uploads');

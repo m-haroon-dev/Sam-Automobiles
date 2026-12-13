@@ -21,7 +21,7 @@ class CarController extends Controller
 {
     public function index(Request $request): Response
     {
-        $filter = $request->validate(['q' => ['nullable', 'string', 'max:150'], 'status' => ['nullable', Rule::in(['available', 'sold', 'draft', 'archived'])], 'category' => ['nullable', 'string', 'max:20']]);
+        $filter = $request->validate(['q' => ['nullable', 'string', 'max:150'], 'status' => ['nullable', Rule::in(['available', 'coming_soon', 'sold', 'draft', 'archived'])], 'category' => ['nullable', 'string', 'max:20']]);
         $query = Car::query()->with('photos', 'category');
         if (($filter['status'] ?? '') === 'archived') {
             $query->onlyTrashed();
@@ -52,7 +52,7 @@ class CarController extends Controller
 
     public static function stats(): array
     {
-        return ['total' => Car::count(), 'available' => Car::where('status', 'available')->count(), 'sold' => Car::where('status', 'sold')->count(), 'draft' => Car::where('status', 'draft')->count(), 'archived' => Car::onlyTrashed()->count(), 'featured' => Car::published()->where('status', 'available')->where('is_featured', true)->count()];
+        return ['total' => Car::count(), 'available' => Car::where('status', 'available')->count(), 'sold' => Car::where('status', 'sold')->count(), 'coming_soon' => Car::where('status', 'coming_soon')->count(), 'draft' => Car::where('status', 'draft')->count(), 'archived' => Car::onlyTrashed()->count(), 'featured' => Car::published()->where('status', 'available')->where('is_featured', true)->count()];
     }
 
     private function categories(): array
@@ -64,7 +64,7 @@ class CarController extends Controller
     {
         $car = $save->execute(new Car, $request->validated());
 
-        return redirect('/admin/cars/'.$car->id.'/edit')->with('success', 'Car saved. '.($car->status === 'draft' ? 'It remains a private draft.' : 'Its inventory page is now updated.'));
+        return redirect('/admin/cars/'.$car->id.'/edit')->with('success', 'Car saved. '.match ($car->status) { 'draft' => 'It remains a private draft.', 'coming_soon' => 'It now shows in Coming soon on the homepage.', default => 'Its inventory page is now updated.' });
     }
 
     public function update(SaveCarRequest $request, Car $car, SaveCar $save): RedirectResponse
@@ -76,8 +76,8 @@ class CarController extends Controller
 
     public function status(Request $request, Car $car, SaveCar $save): RedirectResponse
     {
-        $data = $request->validate(['status' => ['required', Rule::in(['draft', 'available', 'sold'])]]);
-        if ($data['status'] !== 'draft' && (! $car->best_for || ! $car->usp)) {
+        $data = $request->validate(['status' => ['required', Rule::in(['draft', 'coming_soon', 'available', 'sold'])]]);
+        if (in_array($data['status'], ['available', 'sold'], true) && (! $car->best_for || ! $car->usp)) {
             throw ValidationException::withMessages(['status' => 'Complete the ideal buyer and standout feature before publishing.']);
         }
         $save->execute($car, $data);

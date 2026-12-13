@@ -30,6 +30,9 @@ class Catalogue
 
         return ['site' => $site, 'heroCars' => $heroEntries, 'cars' => $records->map->publicData()->values()->all(),
             'featuredCars' => $records->filter(fn ($c) => $c->status === 'available' && $c->is_featured)->sortBy('featured_order')->map->publicData()->values()->all(),
+            // Coming-soon cars are announced on the homepage only: no inventory card, car page, price or sitemap entry yet.
+            'comingSoonCars' => Car::where('status', 'coming_soon')->whereNotNull('published_at')->whereHas('photos')->with('photos', 'category')
+                ->orderBy('featured_order')->orderByDesc('published_at')->get()->map->publicData()->values()->all(),
             'soldCars' => $records->where('status', 'sold')->sortByDesc('sold_at')->take(6)->map->publicData()->values()->all(),
             'wheelModels' => $this->config('wheel-models'), 'trust' => $this->config('trust'),
             'showroomFilm' => $this->config('showroom-film'), 'instagramPosts' => $this->config('instagram-posts')];

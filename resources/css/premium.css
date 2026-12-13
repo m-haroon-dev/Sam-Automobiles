@@ -143,3 +143,20 @@
   .page-hero .page-intro { padding-block:120px 40px; }
   .page-hero .page-intro h1 { font-size:clamp(3.25rem,15vw,4.25rem); }
 }
+
+/* Coming soon: cars announced from the admin before they arrive (homepage). */
+.coming-soon-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(20px,2.4vw,32px); margin-top:clamp(28px,4vw,48px); }
+.coming-soon-card { display:flex; flex-direction:column; min-width:0; }
+.coming-soon-photo { position:relative; overflow:hidden; aspect-ratio:4 / 3; border-radius:var(--radius, 14px); background:var(--surface); }
+.coming-soon-photo .car-image-frame { position:absolute; inset:0; display:block; }
+.coming-soon-photo .car-image-frame img { width:100%; height:100%; object-fit:cover; }
+.coming-soon-badge { position:absolute; top:14px; left:14px; padding:7px 13px; border-radius:999px; background:rgb(242 243 238 / 92%); color:#20251f; font-size:12px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; }
+.coming-soon-card h3 { margin:20px 0 4px; font-size:var(--lead, 1.5rem); }
+.coming-soon-card .car-meta { margin:0; color:var(--secondary); }
+.coming-soon-note { margin:12px 0 0; color:rgb(242 243 238 / 82%); }
+.coming-soon-card .button { align-self:flex-start; margin-top:20px; }
+@media (max-width:1000px) {
+  .coming-soon-grid { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:minmax(280px,44%); overflow-x:auto; scroll-snap-type:x mandatory; margin-inline:calc(var(--gutter) * -1); padding:0 var(--gutter) 16px; scroll-padding-inline:var(--gutter); }
+  .coming-soon-card { scroll-snap-align:start; }
+}
+@media (max-width:767px) { .coming-soon-grid { grid-auto-columns:86%; } }

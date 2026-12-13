@@ -27,7 +27,7 @@
     "name": "rolldown-runtime"
   },
   "resources/css/app.css": {
-    "file": "assets/app-DaBU5sXW.css",
+    "file": "assets/app-CBuO5caM.css",
     "name": "app",
     "names": [
       "app.css"
@@ -36,7 +36,7 @@
     "isEntry": true
   },
   "resources/js/app.jsx": {
-    "file": "assets/app-f2GyxK8t.js",
+    "file": "assets/app-BJaI3I13.js",
     "name": "app",
     "src": "resources/js/app.jsx",
     "isEntry": true,
@@ -49,17 +49,6 @@
       "resources/js/pages/PublicApp.jsx"
     ]
   },
-  "resources/js/components/Car3D.jsx": {
-    "file": "assets/Car3D-BknbS_0L.js",
-    "name": "Car3D",
-    "src": "resources/js/components/Car3D.jsx",
-    "isDynamicEntry": true,
-    "imports": [
-      "_rolldown-runtime-WkwZ5CU-.js",
-      "_react-D30i__oY.js",
-      "_Icon-BXYOjrqY.js"
-    ]
-  },
   "resources/js/motion/wheel.js": {
     "file": "assets/wheel-TPWjaMFo.js",
     "name": "wheel",
@@ -67,7 +56,7 @@
     "isDynamicEntry": true
   },
   "resources/js/pages/AdminApp.jsx": {
-    "file": "assets/AdminApp-BoOZxCCD.js",
+    "file": "assets/AdminApp-D4xS-cD1.js",
     "name": "AdminApp",
     "src": "resources/js/pages/AdminApp.jsx",
     "isDynamicEntry": true,
@@ -79,7 +68,7 @@
     ]
   },
   "resources/js/pages/PublicApp.jsx": {
-    "file": "assets/PublicApp-CLnS5eOl.js",
+    "file": "assets/PublicApp-Xg-0hKCY.js",
     "name": "PublicApp",
     "src": "resources/js/pages/PublicApp.jsx",
     "isDynamicEntry": true,
@@ -91,8 +80,7 @@
       "_motion-mCVBNEMj.js"
     ],
     "dynamicImports": [
-      "resources/js/motion/wheel.js",
-      "resources/js/components/Car3D.jsx"
+      "resources/js/motion/wheel.js"
     ]
   }
 }

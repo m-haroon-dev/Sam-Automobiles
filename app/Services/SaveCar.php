@@ -50,11 +50,13 @@ class SaveCar
                 }
                 $attributes['featured_order'] ??= $car->featured_order ?? 0;
                 $status = $attributes['status'];
+                // A coming-soon car that arrives is listed as new, so it opens the inventory instead of keeping its announcement date.
+                $arriving = $car->status === 'coming_soon' && in_array($status, ['available', 'sold'], true);
                 if ($status !== 'available') {
                     $attributes['is_featured'] = false;
                 }
                 if ($status !== 'draft') {
-                    $attributes['published_at'] = $car->published_at ?? now();
+                    $attributes['published_at'] = $arriving ? now() : ($car->published_at ?? now());
                 }
                 $attributes['sold_at'] = $status === 'sold' ? ($car->sold_at ?? now()) : null;
                 $car->fill($attributes)->save();
