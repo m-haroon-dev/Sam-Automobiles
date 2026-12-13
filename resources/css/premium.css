@@ -171,3 +171,11 @@
 .instagram-grid .car-image-frame img { position:absolute; inset:0; width:100%; height:100%; }
 .thumbnail-strip button { background:var(--surface); }
 .thumbnail-strip img { object-fit:contain !important; transform:none !important; }
+
+/* Inner page video hero on phones: larger heading and text (client request). */
+@media (max-width:767px) {
+  .page-hero { min-height:460px; }
+  .page-hero .page-intro h1 { font-size:clamp(4rem,20vw,5.5rem); line-height:.94; }
+  .page-hero .page-intro > p:not(.eyebrow) { font-size:1.25rem; line-height:1.5; }
+  .page-hero .page-intro .eyebrow { font-size:15px; }
+}
