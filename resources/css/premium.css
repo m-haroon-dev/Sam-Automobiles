@@ -160,3 +160,14 @@
   .coming-soon-card { scroll-snap-align:start; }
 }
 @media (max-width:767px) { .coming-soon-grid { grid-auto-columns:86%; } }
+
+/* Whole car photos everywhere: never crop the car. The photo is contained in its frame and a
+   blurred copy of the same photo (PhotoFrame's .photo-backdrop) fills the leftover space. */
+.car-image-frame { position:relative; overflow:hidden; isolation:isolate; }
+.car-image-frame .photo-backdrop { position:absolute; inset:-10%; z-index:-1; background:center / cover no-repeat; filter:blur(22px) saturate(1.05) brightness(.8); }
+.car-image-frame img, .car-card .car-photo img, .car-card:hover .car-photo img, .car-photo:hover img { object-fit:contain !important; object-position:50% 50% !important; transform:none !important; }
+/* Instagram photos are square, so their frames are square too and show the whole photo. */
+.instagram-grid .car-image-frame { display:block; aspect-ratio:1 / 1; height:auto; }
+.instagram-grid .car-image-frame img { position:absolute; inset:0; width:100%; height:100%; }
+.thumbnail-strip button { background:var(--surface); }
+.thumbnail-strip img { object-fit:contain !important; transform:none !important; }
