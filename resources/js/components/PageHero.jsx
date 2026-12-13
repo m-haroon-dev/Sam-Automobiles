@@ -27,16 +27,24 @@ export function PageHero({className = '', children}) {
     const load = (v, name) => { v.src = clip(name, light); v.load(); };
     // iOS Safari needs the attributes themselves, not just the properties, to play inline without a tap.
     layers.forEach(v => { v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); });
+    // Only one clip downloads at a time: the next clip starts loading once the playing one can play through,
+    // so on a phone connection the clip on screen gets all the bandwidth.
+    const loadNextWhenReady = v => {
+      const go = () => { if (v === layers[active]) load(layers[1 - active], CLIPS[(index + 1) % CLIPS.length]); };
+      if (v.readyState >= 4) go(); else v.addEventListener('canplaythrough', go, {once: true});
+    };
     load(layers[0], CLIPS[0]);
-    load(layers[1], CLIPS[1]);
     layers[0].classList.add('is-on');
+    loadNextWhenReady(layers[0]);
 
     const playing = () => onScreen && !document.hidden;
     const play = v => { const p = v.play(); if (p) p.catch(() => {}); };
     const next = () => {
       if (fading) return;
-      fading = true;
       const from = layers[active], to = layers[1 - active];
+      // The next clip isn't ready yet (a slow connection): replay this one rather than cut to a frozen frame.
+      if (!to.getAttribute('src') || to.readyState < 3) { from.currentTime = 0; if (playing()) play(from); return; }
+      fading = true;
       let swapped = false;
       const swap = () => {
         if (swapped) return;
@@ -45,13 +53,13 @@ export function PageHero({className = '', children}) {
         later(() => {
           from.pause();
           index = (index + 1) % CLIPS.length; active = 1 - active; fading = false;
-          load(from, CLIPS[(index + 1) % CLIPS.length]);
+          loadNextWhenReady(to);
         }, FADE * 1000);
       };
       to.currentTime = 0;
       to.addEventListener('playing', swap, {once: true});
       if (playing()) play(to);
-      later(swap, 2500); // never hang on a clip that cannot start
+      later(swap, 1500); // the clip has data; don't wait on a missed 'playing' event
     };
     const tick = e => { const v = e.target; if (v === layers[active] && v.duration && v.duration - v.currentTime < FADE) next(); };
     layers.forEach(v => { v.addEventListener('timeupdate', tick); v.addEventListener('ended', tick); });
