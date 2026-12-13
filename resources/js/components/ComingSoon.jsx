@@ -21,8 +21,7 @@ export function ComingSoon() {
       <div className="coming-soon-grid">
         {cars.map(c => <article className="coming-soon-card" key={c.id} data-reveal="">
           <div className="coming-soon-photo">
-            <PhotoFrame photo={c.photos[0]}/>
-            <span className="coming-soon-badge">Coming soon</span>
+            <PhotoFrame photo={c.photos[0]} status="coming_soon"/>
           </div>
           <h3>{c.name}</h3>
           <p className="car-meta">{[c.year, c.trim].filter(Boolean).join(' · ') || 'Details on request'}</p>
