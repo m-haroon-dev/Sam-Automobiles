@@ -182,3 +182,30 @@
 
 /* Homepage "See it in person": both showroom numbers. */
 .visit-phones { display:flex; flex-wrap:wrap; gap:0 28px; margin-top:12px; }
+
+/* Inner pages (everything except the homepage): the page stays light, while the
+   working panels (filters, forms, questions, empty states, the enquiry box) take the
+   dark showroom palette, so pages read in two tones instead of all white. The
+   variables are redefined on each panel, so their fields and text follow along. */
+body.inner :is(.filter-panel, .visit-form, .trade-form, .faq-list details, .empty-state, .vehicle-enquiry, .comparison-card) {
+  --paper:#171a18;
+  --paper-tone:#2d332e;
+  --paper-ink:#f2f3ee;
+  --paper-secondary:#b7bdb6;
+  --ink:#f2f3ee;
+  --secondary:#b7bdb6;
+  --surface:#232824;
+  background:var(--surface);
+  color:var(--ink);
+  color-scheme:dark;
+}
+body.inner :is(.filter-panel, .visit-form, .trade-form, .vehicle-enquiry, .comparison-card) :is(input, select, textarea) {
+  background:#171a18;
+  color:#f2f3ee;
+  border:1px solid rgba(242,243,238,.14);
+}
+body.inner :is(.filter-panel, .visit-form, .trade-form, .vehicle-enquiry, .comparison-card) :is(input, textarea)::placeholder { color:#8f978e; }
+body.inner :is(.filter-panel, .visit-form, .trade-form, .vehicle-enquiry, .comparison-card, .empty-state) .button { background-color:rgba(237,241,231,.94); color:#263028; }
+body.inner :is(.visit-form, .trade-form) :is(.field-hint, .form-note, .form-note .text-link) { color:#b7bdb6; }
+body.inner :is(.visit-form, .trade-form) :is(.field-error, .form-feedback) { color:#ff9d92; }
+body.inner :is(.visit-form, .trade-form) [aria-invalid=true] { border-color:#ff9d92; outline-color:#ff9d92; }

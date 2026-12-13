@@ -26,7 +26,7 @@
     @vite(['resources/css/app.css','resources/js/app.jsx'])
     @inertiaHead
 </head>
-<body class="{{ in_array($page['props']['page'] ?? '', ['Home','Wheel']) ? 'dark' : 'paper' }}">
+<body class="{{ in_array($page['props']['page'] ?? '', ['Home','Wheel']) ? 'dark' : (request()->is('admin*') ? 'paper' : 'paper inner') }}">
     @inertia
     <noscript><div style="padding:32px;background:#f2f3ee;color:#202820"><h1>SAM Automobiles</h1><p>Explore the collection with JavaScript enabled, or call +92 324 2607773 to discuss a car.</p><a href="/inventory/">Inventory</a> · <a href="/visit/">Visit the showroom</a></div></noscript>
 </body>

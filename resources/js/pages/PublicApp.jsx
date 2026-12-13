@@ -32,7 +32,7 @@ case'Sell':return <><PageHero><h1>Ready for your next car?</h1><p>Tell SAM about
 default:return <section className="section wrap"><h1>{data.page==='Offline'?'A moment offline.':'This road ends here.'}</h1><p style={{marginTop:28}}>{data.page==='Offline'?'Reconnect to refresh the collection or contact the showroom.':'The page could not be found. The collection is waiting in the catalogue.'}</p><SiteLink className="button ink" style={{marginTop:32}} href="/inventory/">View inventory<span className="button-icon"><Icon/></span></SiteLink></section>;}}
 function Layout({data}){
  const ctx=useShowroom(),root=useRef(null),car=data.car,home=['Home','Wheel'].includes(data.page),tray=['Inventory','Shortlist'].includes(data.page)&&ctx.compare.length>0;
- useEffect(()=>{document.body.className=(home?'dark':'paper')+(tray?' has-comparison':'');},[home,tray]);
+ useEffect(()=>{document.body.className=(home?'dark':'paper inner')+(tray?' has-comparison':'');},[home,tray]);
  useEffect(()=>{const cleanup=initContactButton();return cleanup;},[data.page,car?.id]);
  useEffect(()=>initAnalytics({carId:car?.id||null}),[car?.id]);
  useEffect(()=>{const destroy=registerInventoryTools(data.cars,data.site);return typeof destroy==='function'?destroy:undefined;},[data.cars,data.site]);
