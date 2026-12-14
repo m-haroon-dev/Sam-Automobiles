@@ -260,11 +260,28 @@ body.inner :is(.visit-form, .trade-form) [aria-invalid=true] { border-color:#ff9
 .status-coming_soon .status-dot { background:#e6c06a; box-shadow:0 0 0 3px rgba(230,192,106,.22), 0 0 10px rgba(230,192,106,.7); }
 .status-sold .status-dot { background:#d98a6c; box-shadow:0 0 0 3px rgba(217,138,108,.22); }
 .status-sold { color:#efe2da; }
-@media (prefers-reduced-motion:no-preference) {
+@media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
   .status-available .status-dot, .status-coming_soon .status-dot { animation:status-pulse 2.4s ease-in-out infinite; }
 }
 @keyframes status-pulse { 0%,100% { opacity:1; } 50% { opacity:.55; } }
 .stage-photo .status-badge, .gallery-main .status-badge { top:18px; left:18px; font-size:12px; padding:9px 17px 9px 14px; }
 @media (max-width:767px) {
   .car-image-frame .status-badge { top:10px; left:10px; padding:7px 12px 7px 10px; font-size:10px; gap:7px; }
+}
+
+/* Phones and tablets: no live blur. Android Chrome runs out of GPU memory when a
+   page stacks many blurred photo backdrops and backdrop-filter badges, and paints
+   striped garbage over the page. Like the glass buttons above, touch devices get
+   solid tints instead of resampled blur. */
+@media (pointer:coarse) {
+  .car-image-frame { background:linear-gradient(180deg, #2b302c, #1a1e1b); }
+  .car-image-frame .photo-backdrop { display:none; }
+  .car-image-frame .status-badge,
+  .results-toolbar select, .comparison-add-controls select,
+  .car-3d-tools {
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+  }
+  .car-image-frame .status-badge { background:linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.02) 55%), rgba(17,20,18,.82); }
+  .results-toolbar select, .comparison-add-controls select { background-color:var(--paper-tone, #e5e8e0); }
 }
