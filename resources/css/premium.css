@@ -285,3 +285,60 @@ body.inner :is(.visit-form, .trade-form) [aria-invalid=true] { border-color:#ff9
   .car-image-frame .status-badge { background:linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.02) 55%), rgba(17,20,18,.82); }
   .results-toolbar select, .comparison-add-controls select { background-color:var(--paper-tone, #e5e8e0); }
 }
+
+/* Dark theme for the whole public site (client request). The homepage body is
+   .dark and every other public page is .paper.inner; the admin keeps its own
+   light .paper body. Redefining the paper palette on the body turns every .paper
+   section, panel and field dark in one place. */
+body:is(.dark, .inner) {
+  --paper:#171a18;
+  --paper-tone:#262b27;
+  --paper-ink:#f2f3ee;
+  --paper-secondary:#b7bdb6;
+  --hairline:rgb(242 243 238 / 14%);
+  background:#171a18;
+  color:#f2f3ee;
+  color-scheme:dark;
+}
+body:is(.dark, .inner) .paper { color-scheme:dark; }
+body.inner .site-header:not(.home-header) .brand img { filter:brightness(1.12) drop-shadow(0 2px 8px rgba(0,0,0,.45)); }
+
+/* Dark theme: colours that were written straight into the light theme. */
+body:is(.dark, .inner) :is(.trust-section, .sell-feature) { background:#1e2320; }
+body:is(.dark, .inner) :is(.team-photo-placeholder, .comparison-section-row > th, .comparison-identical) { background:#262b27; }
+body:is(.dark, .inner) .testimonial { background:#171a18; }
+body:is(.dark, .inner) .testimonial:hover { border-color:rgb(242 243 238 / 28%); }
+body:is(.dark, .inner) :is(
+  .buying-steps li > span, .trust-notice, .placeholder-label, .trust-stats dt, .trust-stats small,
+  .team-section figcaption, .team-photo-placeholder, .review-stars, .review-platform, .review-attribution time,
+  .sell-feature-layout > div > p:not(.eyebrow), .stage-gesture-hint, .visit-showroom-film figcaption,
+  .instagram-note, .instagram-grid article > p, .spec-table th, .document-links p, .field-hint, .form-note,
+  .comparison-count, .comparison-add > label, .comparison-hint, .comparison-table-note, .comparison-car-top > span,
+  .comparison-remove, .comparison-car-trim, .comparison-table tbody th[scope=row], .comparison-table tfoot th,
+  .comparison-column-year
+) { color:#aab1a7; }
+body:is(.dark, .inner) .review-stars { color:#e6c06a; }
+body:is(.dark, .inner) .category-link {
+  background-color:rgb(242 243 238 / 8%);
+  border-color:rgb(242 243 238 / 24%);
+  color:#f2f3ee;
+}
+body:is(.dark, .inner) .category-link:hover { background-color:rgb(242 243 238 / 16%); }
+body:is(.dark, .inner) .mobile-enquiry-bar { background:#171a18; border-top-color:rgb(242 243 238 / 14%); }
+@media (max-width:767px) {
+  body:is(.dark, .inner) :is(.comparison-table tbody th[scope=row], .comparison-table tfoot th) { background:#171a18; }
+}
+body:is(.dark, .inner) :is(.results-toolbar select, .comparison-add-controls select) {
+  color:#f2f3ee;
+  border-color:rgb(242 243 238 / 22%);
+  background-color:rgb(242 243 238 / 8%);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f2f3ee' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"),
+    linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.02) 48%, rgba(255,255,255,.05));
+}
+body:is(.dark, .inner) :is(.results-toolbar select, .comparison-add-controls select):hover { background-color:rgb(242 243 238 / 14%); }
+body:is(.dark, .inner) :is(.results-toolbar select, .comparison-add-controls select):focus-visible { outline-color:#f2f3ee; }
+body:is(.dark, .inner) :is(.results-toolbar select, .comparison-add-controls select) option { background:#171a18; color:#f2f3ee; }
+@media (pointer:coarse) {
+  body:is(.dark, .inner) :is(.results-toolbar select, .comparison-add-controls select) { background-color:#262b27; }
+}
