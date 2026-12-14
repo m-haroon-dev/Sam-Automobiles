@@ -605,3 +605,8 @@ body:is(.dark, .inner) .sold-strip > article { box-shadow:0 1px 0 rgb(255 255 25
 .catalogue-slide > [data-stage-content] { flex:1 1 auto; display:flex; flex-direction:column; }
 .catalogue-slide > [data-stage-content] > .car-card { flex:1 1 auto; }
 .catalogue-slide .car-card .card-actions > * { white-space:nowrap; }
+
+/* Shorter, even cards: trim on one line and the name on at most two (both shown in full on the car page). */
+.car-card .car-extra { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.car-card .car-heading > div { min-width:0; }
+.car-card .car-heading :is(h2, h3) { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2; overflow:hidden; }
