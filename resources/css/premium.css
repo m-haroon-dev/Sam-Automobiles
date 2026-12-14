@@ -519,3 +519,89 @@ body .button.pill-cta:active { transform:scale(.98); }
 @media (prefers-reduced-motion:reduce) {
   body .button.pill-cta, body .button.pill-cta .button-icon, body .button.pill-cta .button-icon .icon { transition:none; }
 }
+
+/* Car listings as proper cards: raised panel, border, rounded corners, inner padding. */
+body:is(.dark, .inner) .car-card {
+  position:relative; padding:12px 12px 22px;
+  border:1px solid rgb(255 255 255 / 9%); border-radius:22px;
+  background:linear-gradient(180deg, rgb(255 255 255 / 4.5%), rgb(255 255 255 / 0%) 55%), #252926;
+  box-shadow:0 1px 0 rgb(255 255 255 / 5%) inset, 0 14px 34px rgb(0 0 0 / 24%);
+}
+body:is(.dark, .inner) .car-card > .car-photo { border-radius:14px; }
+body:is(.dark, .inner) .car-card > :not(.car-photo, .car-standout) { padding-inline:10px; }
+body:is(.dark, .inner) .car-card .car-standout { margin-inline:10px; padding:16px 18px; border-radius:12px; background:rgb(255 255 255 / 5%); }
+body:is(.dark, .inner) .car-card .car-card-footer { max-width:none; }
+@media (hover:hover) and (pointer:fine) {
+  body:is(.dark, .inner) .car-card { transition:transform .45s cubic-bezier(.32,.72,0,1), border-color .3s ease, box-shadow .45s ease; }
+  body:is(.dark, .inner) .car-card:hover { transform:translateY(-4px); border-color:rgb(255 255 255 / 18%); box-shadow:0 1px 0 rgb(255 255 255 / 7%) inset, 0 22px 48px rgb(0 0 0 / 34%); }
+  body:is(.dark, .inner) .car-card:hover .car-photo { box-shadow:none; }
+}
+@media (max-width:767px) {
+  body:is(.dark, .inner) .car-card { padding:10px 10px 18px; border-radius:20px; }
+  body:is(.dark, .inner) .car-card > :not(.car-photo, .car-standout) { padding-inline:8px; }
+  body:is(.dark, .inner) .car-card .car-standout { margin-inline:8px; }
+}
+@media (prefers-reduced-motion:reduce) { body:is(.dark, .inner) .car-card { transition:none; } }
+@media (min-width:768px) {
+  body:is(.dark, .inner) .car-card { padding:10px 10px 20px; }
+  body:is(.dark, .inner) .car-card > :not(.car-photo, .car-standout) { padding-inline:8px; }
+  body:is(.dark, .inner) .car-card .car-standout { margin-inline:8px; }
+  body:is(.dark, .inner) .car-card .card-actions > :not(.pill-cta) { font-size:14px; padding-inline:10px; gap:6px; white-space:nowrap; }
+}
+@media (min-width:1101px) and (max-width:1399px) {
+  body:is(.dark, .inner) .car-card .card-actions > .text-link .icon { display:none; }
+}
+
+/* Coming soon and Recently sold: each car shown as a card. */
+body:is(.dark, .inner) :is(.coming-soon-card, .sold-strip > article) {
+  padding:10px 10px 22px;
+  border:1px solid rgb(255 255 255 / 9%); border-radius:22px;
+  background:linear-gradient(180deg, rgb(255 255 255 / 4.5%), rgb(255 255 255 / 0%) 55%), #252926;
+  box-shadow:0 1px 0 rgb(255 255 255 / 5%) inset, 0 14px 34px rgb(0 0 0 / 24%);
+}
+body:is(.dark, .inner) :is(.coming-soon-card, .sold-strip > article) > :not(.coming-soon-photo, .sold-photo) { margin-inline:8px; }
+body:is(.dark, .inner) :is(.coming-soon-photo, .sold-strip .sold-photo) { border-radius:14px; overflow:hidden; }
+body:is(.dark, .inner) .coming-soon-card .button { margin-top:auto; }
+body:is(.dark, .inner) .coming-soon-card > :nth-last-child(2) { margin-bottom:22px; }
+body:is(.dark, .inner) .sold-strip { padding-top:4px; }
+body:is(.dark, .inner) .sold-strip h3 { margin-top:18px; }
+/* Cards inside sideways-scrolling rows: smaller shadow and more room below so it is not cut off. */
+body:is(.dark, .inner) .sold-strip { padding-bottom:30px; }
+body:is(.dark, .inner) .sold-strip > article { box-shadow:0 1px 0 rgb(255 255 255 / 5%) inset, 0 8px 18px rgb(0 0 0 / 22%); }
+@media (max-width:767px) {
+  body:is(.dark, .inner) .coming-soon-grid { padding-bottom:30px; }
+  body:is(.dark, .inner) .coming-soon-card { box-shadow:0 1px 0 rgb(255 255 255 / 5%) inset, 0 8px 18px rgb(0 0 0 / 22%); }
+}
+
+/* Phones: car card with the photo edge to edge on top, one clean content padding, no box inside the box. */
+@media (max-width:767px) {
+  body:is(.dark, .inner) .car-card { padding:0 0 18px; overflow:hidden; border-radius:20px; }
+  body:is(.dark, .inner) .car-card > .car-photo { border-radius:0; }
+  body:is(.dark, .inner) .car-card > :not(.car-photo, .car-standout) { padding-inline:16px; }
+  body:is(.dark, .inner) .car-card .car-heading { padding-top:18px; gap:12px; }
+  body:is(.dark, .inner) .car-card .car-heading h2,
+  body:is(.dark, .inner) .car-card .car-heading h3 { font-size:1.3125rem; line-height:1.2; }
+  body:is(.dark, .inner) .car-card .car-meta { margin-top:6px; }
+  body:is(.dark, .inner) .car-card .save-button { flex:0 0 44px; width:44px; height:44px; min-width:44px; min-height:44px; }
+  body:is(.dark, .inner) .car-card .car-fit { margin-top:14px; font-size:1rem; line-height:1.55; }
+  body:is(.dark, .inner) .car-card .car-standout {
+    margin:16px 16px 0; padding:2px 0 2px 14px; border-radius:0;
+    background:none; border-left:2px solid var(--paper-secondary);
+  }
+  body:is(.dark, .inner) .car-card .car-standout p { font-size:1rem; line-height:1.5; }
+  body:is(.dark, .inner) .car-card .car-card-footer { padding-top:18px; }
+  body:is(.dark, .inner) .car-card .card-actions > :not(.pill-cta) { font-size:14px; padding-inline:10px; gap:6px; white-space:nowrap; }
+}
+@media (max-width:479px) {
+  body:is(.dark, .inner) .car-card > .car-photo { aspect-ratio:1 / 1; }
+}
+@media (max-width:389px) {
+  body:is(.dark, .inner) .car-card .card-actions > .text-link .icon { display:none; }
+}
+
+/* Home carousel: each slide is the same car card as the inventory, all cards the same height. */
+.catalogue-slide { display:flex; flex-direction:column; }
+.catalogue-stage.is-enhanced:not(.is-native) .catalogue-slide { min-height:var(--stage-card-height, auto); }
+.catalogue-slide > [data-stage-content] { flex:1 1 auto; display:flex; flex-direction:column; }
+.catalogue-slide > [data-stage-content] > .car-card { flex:1 1 auto; }
+.catalogue-slide .car-card .card-actions > * { white-space:nowrap; }

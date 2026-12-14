@@ -183,7 +183,11 @@ export function initCatalogueCarousel(root, {win = window, gsap = win.gsap} = {}
     const changed = width !== viewport.clientWidth;
     width = viewport.clientWidth; metrics = catalogueLayout(width, win.matchMedia('(max-width: 767px)').matches);
     root.style.setProperty('--stage-card-width', `${metrics.cardWidth}px`);
-    const nextHeight = Math.ceil(Math.max(...cards.map(card => card.offsetHeight)) + 58);
+    // Measure natural heights, then let every card match the tallest so cards line up.
+    root.style.removeProperty('--stage-card-height');
+    const tallest = Math.max(...cards.map(card => card.offsetHeight));
+    root.style.setProperty('--stage-card-height', `${tallest}px`);
+    const nextHeight = Math.ceil(tallest + 58);
     if (nextHeight !== height) { height = nextHeight; viewport.style.height = `${height}px`; }
     if (changed) { releasePointer(); releaseWheel(); settle(false); }
   }
@@ -282,7 +286,7 @@ export function initCatalogueCarousel(root, {win = window, gsap = win.gsap} = {}
     select, get activeIndex() { return active; },
     destroy() {
       destroyed = true; cancelFrame(); if(layoutFrame)win.cancelAnimationFrame?.(layoutFrame); layoutFrame=0; releaseWheel(); animation?.kill(); releasePointer(); resize.disconnect(); proximity?.disconnect(); cleanup.forEach(remove => remove());
-      root.classList.remove('is-enhanced'); root.style.removeProperty('--stage-card-width');
+      root.classList.remove('is-enhanced'); root.style.removeProperty('--stage-card-width'); root.style.removeProperty('--stage-card-height');
       root.removeAttribute('data-transitioning'); delete root.dataset.activeCar;
       controls.hidden = true; viewport.style.removeProperty('height');
       cards.forEach((card, index) => {
