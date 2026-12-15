@@ -56,4 +56,4 @@ export async function sendEnquiry(kind,values,files=[],timeout=15000){
   const response=await fetch('/enquiries',{method:'POST',body,credentials:'same-origin',signal:controller.signal,headers:{Accept:'application/json','X-CSRF-TOKEN':document.querySelector('meta[name=csrf-token]')?.content||''}});
   return response.ok&&(await response.json()).saved===true;}catch{return false;}finally{clearTimeout(timer);}
 }
-export const whatsappMessageURL=(site,message)=>'https://wa.me/'+site.phone.replace(/\D/g,'')+'?text='+encodeURIComponent(message);
+export const whatsappMessageURL=(site,message)=>'https://wa.me/'+(site.whatsapp||site.phone).replace(/\D/g,'')+'?text='+encodeURIComponent(message);

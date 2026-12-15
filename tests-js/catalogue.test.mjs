@@ -21,9 +21,9 @@ test('shared selections discard unknown identifiers and duplicates',()=>{
 });
 test('small uploads use their actual responsive widths and enquiries use the current domain',()=>{
  assert.equal(photoSrcset({small:'/small.webp',medium:'/medium.webp',src:'/original.webp',smallWidth:300,mediumWidth:300,srcWidth:300}),'/original.webp 300w');
- const link=new URL(enquiryURL({origin:'https://samautomobiles.co',phone:'+923242607773'},{id:'test-car',name:'Test car',year:2025}));
+ const link=new URL(enquiryURL({origin:'https://samautomobiles.co',phone:'+923242607773',whatsapp:'+923432724420'},{id:'test-car',name:'Test car',year:2025}));
  assert.equal(link.hostname,'wa.me');
- assert.equal(link.pathname,'/923242607773');
+ assert.equal(link.pathname,'/923432724420');
  assert.ok(link.searchParams.get('text').includes('https://samautomobiles.co/cars/test-car/'));
 });
 test('the category filter matches the admin-assigned category and search includes it',()=>{

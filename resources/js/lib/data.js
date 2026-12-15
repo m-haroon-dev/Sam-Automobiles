@@ -17,7 +17,7 @@ export function sortCars(cars,sort='recent'){
 }
 export function enquiryURL(site,car,fields={}){
   const lines=[`Hello SAM Automobiles${fields.name?.trim()?`, I’m ${fields.name.trim()}`:''}.`,car?`I’m interested in the ${car.year?car.year+' ':''}${car.name}${car.trim?' '+car.trim:''}.`:'I’m exploring your collection.',fields.message?.trim()||'Please confirm availability and price.',car?site.origin+'/cars/'+car.id+'/':site.origin+'/inventory/'];
-  return 'https://wa.me/'+site.phone.replace(/\D/g,'')+'?text='+encodeURIComponent(lines.join('\n\n'));
+  return 'https://wa.me/'+(site.whatsapp||site.phone).replace(/\D/g,'')+'?text='+encodeURIComponent(lines.join('\n\n'));
 }
 export const mileage=c=>(c.mileage ?? c.mileageKm)!=null?Number(c.mileage ?? c.mileageKm).toLocaleString('en-GB')+' km':'Ask SAM';
 export function parseSelection(search,validIds){const params=new URLSearchParams(search);if(!params.has('cars'))return null;return [...new Set((params.get('cars')||'').split(',').filter(id=>validIds.has(id)))];}
