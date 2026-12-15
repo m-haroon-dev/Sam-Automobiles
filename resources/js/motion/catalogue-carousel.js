@@ -135,7 +135,7 @@ export function initCatalogueCarousel(root, {win = window, gsap = win.gsap} = {}
     progressBar.setAttribute('aria-valuemax', String(cards.length));
     root.dataset.activeCar = cards[active].dataset.catalogueCar;
   }
-  function settle(animate = true, duration = CATALOGUE_DURATION) {
+  function settle(animate = true, duration = CATALOGUE_DURATION, ease = 'power3.out') {
     if (!metrics) return;
     stopAnimation();
     const target = rail.value + slideDistance(active, rail.value, cards.length);
@@ -148,15 +148,15 @@ export function initCatalogueCarousel(root, {win = window, gsap = win.gsap} = {}
         root.removeAttribute('data-transitioning');
       }});
       root.setAttribute('data-transitioning', 'true');
-      animation.to(rail, {value: target, duration, ease: 'power3.out'}, 0);
-      animation.to(progress, {value: (active + 1) / cards.length, duration, ease: 'power3.out'}, 0);
+      animation.to(rail, {value: target, duration, ease}, 0);
+      animation.to(progress, {value: (active + 1) / cards.length, duration, ease}, 0);
       animation.play();
     } else {
       rail.value = active; progress.value = (active + 1) / cards.length;
       root.removeAttribute('data-transitioning'); paint();
     }
   }
-  function select(index, {animate = true, duration = CATALOGUE_DURATION} = {}) {
+  function select(index, {animate = true, duration = CATALOGUE_DURATION, ease} = {}) {
     if (destroyed || !metrics || !Number.isFinite(index)) return;
     releaseWheel();
     active = modulo(Math.round(index), cards.length);
@@ -165,7 +165,7 @@ export function initCatalogueCarousel(root, {win = window, gsap = win.gsap} = {}
     if (focused && cards.some((card, i) => card.contains(focused) &&
       (Math.abs(slideDistance(i, active, cards.length)) > 1 ||
        (i !== active && contents[i].contains(focused)) || (i === active && selectors[i] === focused)))) root.focus({preventScroll: true});
-    settle(animate, duration);
+    settle(animate, duration, ease);
   }
   function releasePointer() {
     const id = pointer?.id;

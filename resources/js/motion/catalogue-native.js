@@ -48,10 +48,25 @@ export function initNativeCatalogue(root,{win=window}={}){
   centres=cards.map(card=>card.offsetLeft-(width-card.offsetWidth)/2);
   nearest();
  }
- function select(index,{animate=true}={}){
+ // A slow, eased glide for autoplay. The browser smooth scroll has a fixed speed, so this animates
+ // scrollLeft itself, with snapping paused until it lands. Any touch or wheel stops it at once.
+ let glide=0;
+ function cancelGlide(){if(!glide)return;win.cancelAnimationFrame(glide);glide=0;viewport.style.removeProperty('scroll-snap-type');viewport.style.removeProperty('scroll-behavior');}
+ function glideTo(left,seconds){
+  cancelGlide();const start=viewport.scrollLeft,distance=left-start,began=win.performance.now(),length=seconds*1000;
+  viewport.style.scrollSnapType='none';viewport.style.scrollBehavior='auto';
+  const step=now=>{const t=Math.min(1,(now-began)/length),eased=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;viewport.scrollLeft=start+distance*eased;
+   if(t<1){glide=win.requestAnimationFrame(step);return;}
+   glide=0;viewport.style.removeProperty('scroll-snap-type');viewport.style.removeProperty('scroll-behavior');pendingIndex=null;nearest();};
+  glide=win.requestAnimationFrame(step);
+ }
+ function select(index,{animate=true,duration}={}){
   if(!centres.length||!Number.isFinite(index))return;
   const selected=((Math.round(index)%cards.length)+cards.length)%cards.length;
   pendingIndex=selected;
+  // The wrap from the last car back to the first travels the whole rail, so give it a little longer.
+  if(animate&&duration&&!reduced.matches){glideTo(centres[selected],Math.abs(selected-active)>1?Math.max(duration,2):duration);return;}
+  cancelGlide();
   viewport.scrollTo({left:centres[selected],behavior:animate&&!reduced.matches?'smooth':'instant'});
   if(!animate||reduced.matches){pendingIndex=null;update(selected);}
  }
@@ -60,8 +75,8 @@ export function initNativeCatalogue(root,{win=window}={}){
  // Keep rapid button/keyboard intent separate from the visual centre while a
  // native smooth scroll is still travelling. Touch and wheel input take over.
  listen(previous,'click',()=>select((pendingIndex??active)-1));listen(next,'click',()=>select((pendingIndex??active)+1));
- listen(viewport,'pointerdown',()=>{pendingIndex=null;},{passive:true});
- listen(viewport,'wheel',()=>{pendingIndex=null;},{passive:true});
+ listen(viewport,'pointerdown',()=>{cancelGlide();pendingIndex=null;},{passive:true});
+ listen(viewport,'wheel',()=>{cancelGlide();pendingIndex=null;},{passive:true});
  selectors.forEach((button,index)=>listen(button,'click',()=>select(index)));
  listen(root,'keydown',event=>{
   if(event.altKey||event.ctrlKey||event.metaKey||event.target.closest('input,textarea,select'))return;
@@ -73,5 +88,5 @@ export function initNativeCatalogue(root,{win=window}={}){
  controls.hidden=false;previous.disabled=next.disabled=cards.length<2;
  const resize=new win.ResizeObserver(layout);resize.observe(viewport);layout();
  root.ownerDocument.fonts?.ready.then(()=>{if(!destroyed)layout();});
- return {select,get activeIndex(){return active;},destroy(){destroyed=true;resize.disconnect();if(frame)win.cancelAnimationFrame(frame);cleanup.forEach(fn=>fn());root.classList.remove('is-enhanced','is-native');delete root.dataset.scrollEngine;delete root.dataset.activeCar;controls.hidden=true;cards.forEach((card,i)=>{contents[i].inert=false;contents[i].removeAttribute('aria-hidden');selectors[i].hidden=true;});}};
+ return {select,get activeIndex(){return active;},destroy(){destroyed=true;cancelGlide();resize.disconnect();if(frame)win.cancelAnimationFrame(frame);cleanup.forEach(fn=>fn());root.classList.remove('is-enhanced','is-native');delete root.dataset.scrollEngine;delete root.dataset.activeCar;controls.hidden=true;cards.forEach((card,i)=>{contents[i].inert=false;contents[i].removeAttribute('aria-hidden');selectors[i].hidden=true;});}};
 }

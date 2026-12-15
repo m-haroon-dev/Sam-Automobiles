@@ -610,10 +610,3 @@ body:is(.dark, .inner) .sold-strip > article { box-shadow:0 1px 0 rgb(255 255 25
 .car-card .car-extra { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .car-card .car-heading > div { min-width:0; }
 .car-card .car-heading :is(h2, h3) { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2; overflow:hidden; }
-
-/* Home carousel autoplay: pause / play toggle beside the arrows. */
-.stage-autoplay .icon-play { display:none; }
-.stage-autoplay[aria-pressed="true"] .icon-pause { display:none; }
-.stage-autoplay[aria-pressed="true"] .icon-play { display:block; }
-.stage-autoplay .icon { width:18px; height:18px; }
-.stage-autoplay[hidden] { display:none; }
